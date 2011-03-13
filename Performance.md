@@ -9,19 +9,19 @@ As of 4/13/2011, performance of femtozip vs gzip/deflate and gzip/deflate+dictio
     <th>Decompression time (millis)</th>
   </tr>
   <tr>
-    <td>FemtoZip</td>
-    <th>1568</th>
-    <th>73</th>
+    <td>FemtoZip</th>
+    <td>1568</td>
+    <td>73</td>
   </tr>
   <tr>
-    <td>GZip</td>
-    <th>283</th>
-    <th>81</th>
+    <th>GZip</th>
+    <td>283</td>
+    <td>81</td>
   </tr>
   <tr>
-    <td>GZip+Dict</td>
-    <th>2886</th>
-    <th>359</th>
+    <th>GZip+Dict</th>
+    <td>2886</td>
+    <td>359</td>
   </tr>
 
 
