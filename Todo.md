@@ -1,11 +1,7 @@
 * Thread safety.  Both of these are problems
   * OffsetNibbleHuffmanCompressionModel.encoder
   * OffsetNibbleHuffmanModel.state
-* Make SubstringPacker faster
-* C++ version of OptimizingCompressionModel
-* C++ model save/load
-* C++ Tool for analyzing payloads
-* Tool (C++) for generating a sample payload
 * Java JNI interface to native
-* Memory leak/corruption testing on C++ port (valgrind?)
-* Perf benchmarking vs gzip/deflate
+* Performance
+  * PrefixHash dynamic memory is killing us on compression vs gzip (see Instruments.app)
+  * stream overhead in BitInput/Output is notable.  No need for streams since outer layers assume buffer/length.
