@@ -5,5 +5,5 @@
 * Make system (both java and c++)
 * Readme/fzip tutorial
 * Java JNI interface to native
-* Add pure java femtozip benchmarks to the [[Performance]].
+* Use 4 char hash and same hash function on java side as c++
 * Clean out experimental java stuff
