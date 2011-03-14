@@ -6,5 +6,5 @@
 * Readme/fzip tutorial
 * Java JNI interface to native
 * Achieve parity between PrefixHash.java and PrefixHash.cpp.
-* Add pure java femtozip benchmarks to the Perf wiki.
+* Add pure java femtozip benchmarks to the [[Performance]].
 * Clean out experimental java stuff
