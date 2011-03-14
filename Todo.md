@@ -6,6 +6,3 @@
 * Readme/fzip tutorial
 * Java JNI interface to native
 * Clean out experimental java stuff
-* Performance
-  * PrefixHash dynamic memory is killing us on compression vs gzip (see Instruments.app)
-  * stream overhead in BitInput/Output is notable.  No need for streams since outer layers assume buffer/length.
