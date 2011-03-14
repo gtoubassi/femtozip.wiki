@@ -33,6 +33,12 @@ As of 4/13/2011, performance of femtozip vs gzip/deflate and gzip/deflate+dictio
     <td>359</td>
     <td>52.8%</td>
   </tr>
+  <tr>
+    <th>Pure Java FemtoZip</th>
+    <td>2128</td>
+    <td>486</td>
+    <td>29.4%</td>
+  </tr>
 </table>
 
 * FemtoZip No Dict is simply femtozip hacked to have no dictionary, which although in practice should not occur, gives an idea how the core algorithm performs when compared with vanilla gzip (comparing FZ with GZ+Dict isn't great apples and apples because GZip+Dict has such poor performance on the compression side</td>
