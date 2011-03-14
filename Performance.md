@@ -7,26 +7,31 @@ As of 4/13/2011, performance of femtozip vs gzip/deflate and gzip/deflate+dictio
     <th>Algorithm</th>
     <th>Compression time (millis)</th>
     <th>Decompression time (millis)</th>
+    <th>Compression ratio</th>
   </tr>
   <tr>
     <th>FemtoZip</th>
     <td>1362</td>
     <td>60</td>
+    <td>29.7%</td>
   </tr>
   <tr>
     <th>FemtoZip No Dict*</th>
     <td>159</td>
     <td>115</td>
+    <td>99.3%</td>
   </tr>
   <tr>
     <th>GZip</th>
     <td>283</td>
     <td>81</td>
+    <td>92.9%</td>
   </tr>
   <tr>
     <th>GZip+Dict</th>
     <td>2886</td>
     <td>359</td>
+    <td>52.8%</td>
   </tr>
   <tr>
     <td colspan="3">* - FemtoZip No Dict is simply femtozip hacked to have no dictionary, which although in practice should not occur, gives an idea how the core algorithm performs when compared with vanilla gzip (comparing FZ with GZ+Dict isn't great apples and apples because GZip+Dict has such poor performance on the compression side</td>
