@@ -5,4 +5,6 @@
 * Make system (both java and c++)
 * Readme/fzip tutorial
 * Java JNI interface to native
+* Achieve parity between PrefixHash.java and PrefixHash.cpp.
+* Add pure java femtozip benchmarks to the Perf wiki.
 * Clean out experimental java stuff
