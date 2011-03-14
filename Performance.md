@@ -38,8 +38,7 @@ As of 4/13/2011, performance of femtozip vs gzip/deflate and gzip/deflate+dictio
 ## Conclusions
 
 * FemtoZip is faster on decompression.  This is attributed to the fact that windowing complexity is eliminated, and more importantly the fact that a huffman tree does not have to be computed on the fly (in fact gzip computes huffman trees 2 ways: custom and default, in order to compare storage tradeoffs since the cost of a custom tree impacts compression rate).
-* FemtoZip gets rocked by GZip on decompression.  Partly because it is using a dictionary which means more prior substrings to compare.  When that is eliminated, FZ still takes about 3.2x longer, and initial investigation using Instruments.app shows it is all the memory management associated with the PrefixHash (both allocation and freeing).  Some overhead due to streams in BitInput/Output.  Lets kill streams as the higher level apis assume buffer/length.
-* FemtoZip is faster on compression than GZip+Dict.  This is because GZip+Dict must hash the dictionary for each document.  No api for prehashing a dictionary once and reusing as multiple documents are compressed.  No idea why FemtoZip would be faster than GZip+Dict on decompression.  Maybe there is some unnecessary dictionary based overhead?
+* FemtoZip is faster than GZip+Dict on compression, but slower than GZip.  The existance of a dictionary slows down compression because more matches need to be pursued.  This is to be expected but gives an idea of practical compression performance vs vanilla GZip.  FemtoZip No Dict shows what the core compression algorithm does without a dictionary for a more apples/apples comparison.  In this case FZ is faster.
 
 ## Methodology
 
