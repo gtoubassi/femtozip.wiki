@@ -1,6 +1,6 @@
 # Performance
 
-As of 4/13/2011, performance of femtozip vs gzip/deflate and gzip/deflate+dictionary:
+As of 4/14/2011, performance of femtozip vs gzip/deflate and gzip/deflate+dictionary:
 
 <table>
   <tr>
@@ -35,8 +35,8 @@ As of 4/13/2011, performance of femtozip vs gzip/deflate and gzip/deflate+dictio
   </tr>
   <tr>
     <th>Pure Java FemtoZip</th>
-    <td>2128</td>
-    <td>486</td>
+    <td>1559</td>
+    <td>393</td>
     <td>29.4%</td>
   </tr>
 </table>
