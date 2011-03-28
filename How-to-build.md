@@ -23,4 +23,5 @@ The unit tests will take several seconds to run and should complete with 0 failu
 
     % sudo make install
 
-At this point you have the femtozip library in `/usr/local/lib` and the `fzip` command line tool in `/usr/local/bin`.  You may uninstall with `sudo make uninstall`.
+At this point you have the femtozip library in `/usr/local/lib` and the `fzip` command line tool in `/usr/local/bin`.  You may uninstall with `sudo make uninstall`.  For a quick taste of FemtoZip on the command line, see the [[Tutorial]].
+
