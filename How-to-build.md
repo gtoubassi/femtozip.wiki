@@ -17,4 +17,4 @@ The following builds femtozip and runs the unit tests.  For a more detailed usag
 
     % fztests/src/fztests
 
-The unit tests should complete with 0 failures.
+The unit tests will take several seconds to run and should complete with 0 failures.
