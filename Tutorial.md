@@ -20,4 +20,20 @@ You can see the form of the data.  Each document is very similar to each other, 
     % ~/femtozip/cpp/fzdatagen/src/fzdatagen --num 1000 /tmp/data/train
     % ~/femtozip/cpp/fzdatagen/src/fzdatagen --num 1000 /tmp/data/benchmark
 
+The last argument causes fzdatagen to output each record in its own file within the specified directory.  Check out the data:
+
+    % ls /tmp/data/train | head -5 
+    1
+    10
+    100
+    1000
+    101
+    % grep first /tmp/data/train/* | head -5
+    /tmp/data/train/1:{"first":"i ftaparrh","last":"hereecseherota","email":"patnsdaatlcih @cktret.com","gender":"m","bday":"1994-6-24"}
+    /tmp/data/train/10:{"first":"eehnenmaudefee","last":"r ola rorot","email":"suhteoi tt etd@yahoo.com","gender":"m","bday":"1968-5-18"}
+    /tmp/data/train/100:{"first":"lr aehsna","last":"efthof trp","email":"hnhdianelse@hotmail.com","gender":"m","bday":"1991-1-5"}
+    /tmp/data/train/1000:{"first":"poohitahcaie","last":" lteeirggi","email":"dpduoe@gmail.com","gender":"f","bday":"1988-2-23"}
+    /tmp/data/train/101:{"first":"iudnherrtt","last":"fse slne","email":"roeddiotahri@a nrslkdssis.com","gender":"m","bday":"1962-6-8"}
+
+
 
