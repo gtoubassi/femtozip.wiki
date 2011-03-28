@@ -18,3 +18,9 @@ The following builds femtozip and runs the unit tests.  For a more detailed usag
     % fztests/src/fztests
 
 The unit tests will take several seconds to run and should complete with 0 failures.
+
+### Install FemtoZip (optional)
+
+    % sudo make install
+
+At this point you have the femtozip library in ''/usr/local/lib'' and the ''fzip'' command line tool in ''/usr/local/bin''.
