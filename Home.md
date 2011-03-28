@@ -6,8 +6,8 @@ FemtoZip is a compression library in the spirit of DEFLATE (gzip) which is desig
 	2. URLs stored in a free text search index such as lucene
 
 * [[How to Build]]
-* [[Quick Hands on Tutorial]]
-* [[API]]
+* [[Quick Hands on Tutorial|Tutorial]]
+* [[API Doc|API]]
 * [[How FemtoZip works]]
 * [[Performance]]
 * [[Valgrind How To|Valgrind]]
