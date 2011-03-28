@@ -35,5 +35,46 @@ The last argument causes fzdatagen to output each record in its own file within 
     /tmp/data/train/1000:{"first":"poohitahcaie","last":" lteeirggi","email":"dpduoe@gmail.com","gender":"f","bday":"1988-2-23"}
     /tmp/data/train/101:{"first":"iudnherrtt","last":"fse slne","email":"roeddiotahri@a nrslkdssis.com","gender":"m","bday":"1962-6-8"}
 
+Also lets see exactly how much data is in the benchmark data set, as well as its md5, which we will use later for verifying compression/decompression round trip, as well as comparing compression rates to gzip.
+
+    % cat /tmp/data/benchmark/* | wc -c
+      108937
+    % cat /tmp/data/benchmark/* | md5 
+    fa98529771f188a7c893391b67d729b0
+
+Note your values will, of course, vary.
 
 
+### 2. Build a Model
+
+Now build a model of the data which FemtoZip can use for compression/decompression later on.
+
+    % fzip --model /tmp/data/model.fzm --build /tmp/data/train
+
+#### 3. Compress the data
+
+Now compress the benchmark data set using our model, and see how big the resulting data is.
+
+    % fzip --model /tmp/data/model.fzm --compress /tmp/data/benchmark
+    % cat /tmp/data/benchmark/* | wc -c
+       33510
+
+Dividing by the original total size computed above we get a compression rate of 33510/108937 ~= 31%!
+
+#### 3. Decompress the data
+
+Decompress the data, and make sure the total size and md5 are the same as those computed earlier.
+
+    % fzip --model /tmp/data/model.fzm --decompress /tmp/data/benchmark
+    % cat /tmp/data/benchmark/* | wc -c
+      108937
+    % cat /tmp/data/benchmark/* | md5 
+    fa98529771f188a7c893391b67d729b0
+
+#### 4. Compare to gzip
+
+    % gzip /tmp/data/benchmark/*
+    % cat /tmp/data/benchmark/* | wc -c
+      117180
+
+Gzip achieves a compression ration of 117180/108937 = 108%.  The data is in fact bigger.
