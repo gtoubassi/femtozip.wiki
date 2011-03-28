@@ -13,7 +13,7 @@ A great overview is provided here: http://www.gzip.org/deflate.html.  But the sh
 With the above background on gzip you can see why it doesn't work on small documents.  First off, a repeated substring has to be seen at least twice to get any compression.  For documents that are similar to each other, but don't have any internal similarity, step 1 does nothing.  Step 2 is a problem because a Huffman tree that is derived from the actual data will compress the data well, but whose definitian has to be written into the stream so the receiver knows how to decode.  For small documents gzip will either just stick with a built in huffman tree (which is unlikely to be optimal for the data), or take a significant cost in storing that tree.
 
 
-### How FemtoZip improved on gzip
+### How FemtoZip Improves on GZip
 
 FemtoZip addresses both shortcomings by doing the following:
 
