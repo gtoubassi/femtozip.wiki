@@ -71,10 +71,13 @@ Decompress the data, and make sure the total size and md5 are the same as those 
     % cat /tmp/data/benchmark/* | md5 
     fa98529771f188a7c893391b67d729b0
 
+The MD5's match, so the data was restored.
+
 ### 4. Compare to gzip
 
     % gzip /tmp/data/benchmark/*
     % cat /tmp/data/benchmark/* | wc -c
       117180
+    % gunzip /tmp/data/benchmark/*
 
 Gzip achieves a compression ration of 117180/108937 = 108%.  **FemtoZip shrunk the data to 1/3rd its original size, while gzip made it 8% bigger**.
