@@ -5,6 +5,7 @@ FemtoZip is a compression library in the spirit of DEFLATE (gzip) which is desig
 1. php or json serialized objects stored in memcached.  The keys are repeated across documents, but not within a document.
 2. URLs stored in a free text search index such as lucene.  Urls often start with "http://www.", and have common pieces like ".com/" and ".html".  Again this structure is repeated across documents, but not within a document.
 
+For more details...
 
 * [[How to Build]]
 * [[Quick Hands on Tutorial|Tutorial]]
