@@ -1,5 +1,8 @@
 * Make sure c++ based unit tests have all cases from java side.
-* Make system (both java and c++)
+* ANT build for java
 * Readme/fzip tutorial
-* Java JNI interface to native
 * Clean out experimental java stuff
+* Java JNI interface to native
+* Straight C interface?
+* API Doc
+* Update performance numbers with JNI interface
