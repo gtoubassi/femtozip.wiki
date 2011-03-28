@@ -13,4 +13,8 @@ The following builds femtozip and runs the unit tests.  For a more detailed usag
     % ./configure
     % make
 
-### Run the tests
+### Run Unit Tests
+
+    % fztests/src/fztests
+
+The unit tests should complete with 0 failures.
