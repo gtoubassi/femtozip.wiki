@@ -15,7 +15,3 @@ For more details...
 * [[Valgrind How To|Valgrind]]
 * [[Todo]]
 
-
-http://www.google.com
-
-
