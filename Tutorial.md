@@ -51,7 +51,7 @@ Now build a model of the data which FemtoZip can use for compression/decompressi
 
     % fzip --model /tmp/data/model.fzm --build /tmp/data/train
 
-#### 3. Compress the data
+### 3. Compress the data
 
 Now compress the benchmark data set using our model, and see how big the resulting data is.
 
@@ -61,7 +61,7 @@ Now compress the benchmark data set using our model, and see how big the resulti
 
 Dividing by the original total size computed above we get a compression rate of 33510/108937 ~= 31%!
 
-#### 3. Decompress the data
+### 3. Decompress the data
 
 Decompress the data, and make sure the total size and md5 are the same as those computed earlier.
 
@@ -71,10 +71,10 @@ Decompress the data, and make sure the total size and md5 are the same as those 
     % cat /tmp/data/benchmark/* | md5 
     fa98529771f188a7c893391b67d729b0
 
-#### 4. Compare to gzip
+### 4. Compare to gzip
 
     % gzip /tmp/data/benchmark/*
     % cat /tmp/data/benchmark/* | wc -c
       117180
 
-Gzip achieves a compression ration of 117180/108937 = 108%.  The data is in fact bigger.
+Gzip achieves a compression ration of 117180/108937 = 108%.  **FemtoZip shrunk the data to 1/3rd its original size, while gzip made it 8% bigger**.
