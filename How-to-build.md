@@ -4,6 +4,8 @@ The following builds femtozip and runs the unit tests.  For a more detailed usag
 
 ### Get the source code:
 
+    % git clone git@github.com:gtoubassi/femtozip.git
+
 
 ### Build the C++ version
 
