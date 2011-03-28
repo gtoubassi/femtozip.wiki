@@ -1,6 +1,6 @@
 # Tutorial
 
-The following walks through generating sample data, building a model, and compressing/decompressing in comparison to gzip.  It is assumed that FemtoZip has been installed and the initial build was done in ~/femtozip (this is do the fzdatagen tool can be run, which is not installed into /usr/local/bin).  For more on building FemtoZip, see [[How to Build]].
+The following walks through generating sample data, building a model, and compressing/decompressing in comparison to gzip.  If you can easily extract sample data into files (one file per document) this is an easy recipe for evaluating FemtoZip's impact on your own data.  It is assumed that FemtoZip has been installed and the initial build was done in ~/femtozip (this is do the fzdatagen tool can be run, which is not installed into /usr/local/bin).  For more on building FemtoZip, see [[How to Build]].
 
 ### 1. Generate Sample Data
 
