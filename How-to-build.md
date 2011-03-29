@@ -42,6 +42,6 @@ At this point you have the femtozip library in `/usr/local/lib` and the `fzip` c
 
 The unit tests will take several seconds to run and should complete with 0 failures.  To double check that there are no failures, the following command should return no input:
 
-    % ant test | grep Failures: | grep -v 'Failures: 0,'
+    % ant test | grep Failures: | grep -v 'Failures: 0, Errors: 0,'
 
 
