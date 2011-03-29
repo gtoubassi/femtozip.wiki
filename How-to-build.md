@@ -26,7 +26,7 @@ The unit tests will take several seconds to run and should complete with 0 failu
 At this point you have the femtozip library in `/usr/local/lib` and the `fzip` command line tool in `/usr/local/bin`.  You may uninstall with `sudo make uninstall`.  For a quick taste of FemtoZip on the command line, see the [[Tutorial]].
 
 
-# How To Build Java FemtoZip
+## How To Build Java FemtoZip
 
 ### 1. Get the source code per step 1 above
 
