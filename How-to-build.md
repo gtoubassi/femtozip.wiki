@@ -30,13 +30,14 @@ At this point you have the femtozip library in `/usr/local/lib` and the `fzip` c
 
 ### 1. Get the source code per step 1 above
 
+### 2. Make sure your `$JAVA_HOME` environment variable is set
 
-### 2. Build the Java version
+### 3. Build the Java version
 
     % cd femtozip/java/femtozip
     % ant jar
 
-### 3. Run Unit Tests
+### 4. Run Unit Tests
 
     % ant test
 
