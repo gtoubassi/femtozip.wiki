@@ -14,7 +14,7 @@ As part of the pure java implementation of FemtoZip, IndexAnalyzer is a tool tha
 
 This will create a FemtoZip compression model for each stored field in the index.  10000 documents are sampled for purposes of model building, and the resulting models are stored in the newly created ~/index.fzm/ (specified by --modelpath).
 
-###
+### 2. Benchmark it
 
 
 
