@@ -2,6 +2,10 @@
 
 The following builds femtozip and runs the unit tests.  For a more detailed usage of the tools, see the [[Tutorial]]
 
+### Prerequisites
+
+A Mac with iPhone or XCode developer tools, or Linux with: gcc/g++, jdk, make, git, zlib-devel, ant, junit, ant-junit
+
 ### 1. Get the source code:
 
     % git clone https://github.com/gtoubassi/femtozip.git
