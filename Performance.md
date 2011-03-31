@@ -35,9 +35,15 @@ As of 4/14/2011, performance of femtozip vs gzip/deflate and gzip/deflate+dictio
   </tr>
   <tr>
     <th>Pure Java FemtoZip</th>
-    <td>1687</td>
-    <td>404</td>
+    <td>1587</td>
+    <td>179</td>
     <td>29.4%</td>
+  </tr>
+  <tr>
+    <th>JNI FemtoZip</th>
+    <td>1484</td>
+    <td>127</td>
+    <td>29.7%</td>
   </tr>
 </table>
 
@@ -57,4 +63,5 @@ As of 4/14/2011, performance of femtozip vs gzip/deflate and gzip/deflate+dictio
 * Compress using command line like: ./fzip --model /tmp/user-json/model.fzm --decompress --benchmark /tmp/user-json/test-fz
 * Average of 5 runs on macbook air
 * Note --benchmark doesn't actually write out the output files, so to do the decompress you will have to run it once without --benchmark to generate those files.
+* For testing java, `java -classpath bin org.toubassi.femtozip.Tool --benchmark --modelpath /tmp/data/model.fzm --verify --numsamples 10000 /tmp/data/run`
 
