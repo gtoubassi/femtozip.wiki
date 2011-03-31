@@ -1,6 +1,6 @@
 # How to Build FemtoZip
 
-The following builds femtozip and runs the unit tests.  For a more detailed usage of the tools, see [[Tutorial]]
+The following builds femtozip and runs the unit tests.  For a more detailed usage of the tools, see the [[Tutorial]]
 
 ### 1. Get the source code:
 
