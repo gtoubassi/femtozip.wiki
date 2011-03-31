@@ -52,13 +52,13 @@ The unit tests will take several seconds to run and should complete with 0 failu
 
 ### 2. Build the JNI FemtoZip shared library
 
-  % cd femtozip/java/jnifzip
-  % ./configure
-  % make
+    % cd femtozip/java/jnifzip
+    % ./configure
+    % make
 
 ### 3. Install the JNI library.  You can uninstall with `sudo make uninstall`
 
-  % sudo make install
+    % sudo make install
 
 ### 4. Set your environment so the shared libraries for the JNI interface and FemtoZip are accessible.  The following is for a Mac.  On Linux set LD_LIBRARY_PATH instead of DYLD_LIBRARY_PATH:
 
