@@ -17,7 +17,7 @@ To learn more and get your hands dirty check out the FemtoZip wiki at [[https://
 
 * [[How to Build]]
 * [[Quick Hands on Tutorial|Tutorial]]
-* [[Benchmarking Lucene Indexes with the IndexAnalyzer|IndexAnalyzer]]
+* [[Benchmarking Lucene Index Compression|IndexAnalyzer]]
 * [[API Doc|API]]
 * [[How FemtoZip works]]
 * [[Performance]]
