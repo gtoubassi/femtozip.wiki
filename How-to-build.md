@@ -62,12 +62,12 @@ The unit tests will take several seconds to run and should complete with 0 failu
 
 ### 4. Set your environment so the shared libraries for the JNI interface and FemtoZip are accessible.  The following is for a Mac.  On Linux set LD_LIBRARY_PATH instead of DYLD_LIBRARY_PATH:
 
-  % setenv DYLD_LIBRARY_PATH /usr/local/lib
+    % setenv DYLD_LIBRARY_PATH /usr/local/lib
 
 ### 5. Run the JNI unit test
 
-  % cd ../femtozip
-  % ant test-jni
+    % cd ../femtozip
+    % ant test-jni
 
 The unit test should complete with 0 failures.  To double check that there are no failures, the following command should return no input:
 
