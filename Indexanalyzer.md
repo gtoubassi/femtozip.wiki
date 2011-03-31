@@ -19,6 +19,7 @@ It will dump out statistics about how well different compression methods perform
     Summary:
     Total Index Size: 123423872
     # Documents in Index: 89095
+    Approx. Stored Data Size: 84309661 (68.31% of index)
     Aggregate performance:
     OptimizingCompressionModel 33.22% (314396 from 946355 bytes)
     OffsetNibbleHuffmanCompressionModel 34.03% (322022 from 946355 bytes)
