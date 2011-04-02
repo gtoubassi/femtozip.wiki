@@ -49,6 +49,7 @@ Note your values will, of course, vary.
 
 Now build a model of the data which FemtoZip can use for compression/decompression later on.
 
+    % cd ~/femtozip/cpp/fzip/src
     % fzip --model /tmp/data/model.fzm --build /tmp/data/train
 
 ### 3. Compress the data
