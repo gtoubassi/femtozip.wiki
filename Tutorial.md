@@ -35,7 +35,7 @@ The last argument causes fzdatagen to output each record in its own file within 
     /tmp/data/train/1000:{"first":"poohitahcaie","last":" lteeirggi","email":"dpduoe@gmail.com","gender":"f","bday":"1988-2-23"}
     /tmp/data/train/101:{"first":"iudnherrtt","last":"fse slne","email":"roeddiotahri@a nrslkdssis.com","gender":"m","bday":"1962-6-8"}
 
-Also lets see exactly how much data is in the benchmark data set, as well as its md5, which we will use later for verifying compression/decompression round trip, as well as comparing compression rates to gzip.
+Also lets see exactly how much data is in the benchmark data set, as well as its md5, which we will use later for verifying compression/decompression round trip, as well as comparing compression rates to gzip. **NOTE: On Linux, use md5sum rather than md5**
 
     % cat /tmp/data/benchmark/* | wc -c
       108937
