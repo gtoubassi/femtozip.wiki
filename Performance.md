@@ -64,9 +64,11 @@ As of 4/5/2011, performance of femtozip vs gzip/deflate and gzip/deflate+diction
 
 ## Methodology
 
-* cd into $FZ_ROOT/scripts
-* rm -rf data
-* ./perfGenData data
-* ./perfBuildModels data
-* ./perfRun data
-* rm -rf data
+Assuming your femtozip source clone is in ~/femtozip:
+
+    cd ~/femtozip/scripts
+    rm -rf data
+    ./perfGenData data
+    ./perfBuildModels data
+    ./perfRun data
+    rm -rf data
