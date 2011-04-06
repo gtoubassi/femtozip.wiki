@@ -61,6 +61,7 @@ As of 4/5/2011, performance of femtozip vs gzip/deflate and gzip/deflate+diction
 * FemtoZip is faster on decompression.  This is attributed to the fact that windowing complexity is eliminated, and more importantly the fact that a huffman tree does not have to be computed on the fly (in fact gzip computes huffman trees 2 ways: custom and default, in order to compare storage tradeoffs since the cost of a custom tree impacts compression rate).
 * Default FemtoZip is faster than GZip+Dict on compression, but slower than GZip.  The existance of a dictionary slows down compression because more matches need to be pursued.  This is to be expected but gives an idea of practical compression performance vs vanilla GZip.  FemtoZip No Dict shows what the core compression algorithm does without a dictionary for a more apples/apples comparison.  In this case FZ is faster.
 * FemtoZip with a compressionLevel of 3 trades off very little compression ratio but outperforms GZip.
+* The Java JNI interface needs a serious hosedown.  Right now lots of data copies are happening in between.  The performance should be much closer to raw FemtoZip then to pure Java.
 
 ## Methodology
 
