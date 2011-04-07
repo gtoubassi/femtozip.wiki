@@ -18,7 +18,7 @@ As of 4/5/2011, performance of femtozip vs gzip/deflate and gzip/deflate+diction
   <tr>
     <th>FemtoZip Level 3 (faster)</th>
     <td>240</td>
-    <td>75 (probably anomalous -- should be same as fz)</td>
+    <td>75</td>
     <td>32.92%</td>
   </tr>
   <tr>
