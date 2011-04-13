@@ -10,7 +10,7 @@ As part of the pure java implementation of FemtoZip, IndexAnalyzer is a tool tha
 
 ### 1. Build a model of your index
     % cd java/femtozip
-    % java -classpath bin:lib/lucene-core-2.4.1.jar org.toubassi.femtozip.lucene.IndexAnalyzer --buildmodel --modelpath ~/index.fzm --numsamples 10000 ~/myindex
+    % java -classpath bin:lib/lucene-core-2.4.1.jar org.toubassi.femtozip.lucene.IndexAnalyzer --build --modelpath ~/index.fzm --numsamples 10000 ~/myindex
 
 This will create a FemtoZip compression model for each stored field in the index.  10000 documents are sampled for purposes of model building, and the resulting models are stored in the newly created ~/index.fzm/ (specified by --modelpath).
 
