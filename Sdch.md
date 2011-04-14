@@ -28,6 +28,8 @@ By default, a dictionary is 64k.  To override the size, specify --maxdict parame
 
     fzip --model /tmp/sdch-data/dict --build --dictonly --maxdict 96000 /tmp/sdch-data/train
 
+fzip may run for several minutes.
+
 #### Test the dictionary
 
     vcdiff encode -dictionary /tmp/sdch-data/dict  < /tmp/sdch-data/test/roosevelt.html | gzip | wc -c
