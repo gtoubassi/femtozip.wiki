@@ -1,2 +1,20 @@
 # Building SDCH Dictionaries
 
+A FemtoZip model consists of a dictionary of common substrings, as well as Huffman trees used for symbol encoding.  The dictionary is suitable for use in [[http://en.wikipedia.org/wiki/Shared_Dictionary_Compression_Over_HTTP|SDCH]], and such a dictionary can be computed from sample web pages using the fzip tool.
+
+### Prerequisites
+
+[[build and install fzip|How to Build]].  Also [[http://code.google.com/p/open-vcdiff|install vcdiff]].
+
+### 1. Get sample data
+
+You will need several sample HTTP responses to build a representative dictionary.  Collect these responses as discrete files into a directory with no other files.  In this example we will build an SDCH dictionary for google search results pages based on a few sample pages (in practice you would want to use many more pages that are a representative sample of pages served by your site).
+
+    % mkdir -p /tmp/sdch-data/train
+    % curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' -H Accept-Encoding:gzip,deflate,sdch 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=san+francisco+giants' > /tmp/sdch-data/train/san-francisco-giants.html
+    % curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' -H Accept-Encoding:gzip,deflate,sdch 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=einstein' > /tmp/sdch-data/train/einstein.html
+    % curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' -H Accept-Encoding:gzip,deflate,sdch 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=entropic+gravity' > /tmp/sdch-data/train/entropic-gravity.html
+
+We'll also want a few sample pages that are not used in training to confirm
+
+  
