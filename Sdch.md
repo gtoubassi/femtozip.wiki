@@ -4,7 +4,7 @@ A FemtoZip model consists of a dictionary of common substrings, as well as Huffm
 
 ### Prerequisites
 
-[[build and install fzip|How to Build]].  Also [[http://code.google.com/p/open-vcdiff|install vcdiff]].
+[[Build and install fzip|How to Build]].  Also [[install vcdiff|http://code.google.com/p/open-vcdiff]].
 
 ### 1. Get sample data
 
