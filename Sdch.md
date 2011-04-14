@@ -17,7 +17,7 @@ You will need several sample HTTP responses to build a representative dictionary
 
 We'll also want a few sample pages that are not used in training to confirm compression results vs raw gzip:
 
-    mkdir /tmp/sdch-data/run
+    mkdir /tmp/sdch-data/test
     curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=earthquake' > /tmp/sdch-data/test/earthquake.html
     curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=modernist+cuisine' > /tmp/sdch-data/test/modernist-cuisine.html
     curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=roosevelt' > /tmp/sdch-data/test/roosevelt.html
