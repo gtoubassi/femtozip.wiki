@@ -10,29 +10,29 @@ A FemtoZip model consists of a dictionary of common substrings, as well as Huffm
 
 You will need several sample HTTP responses to build a representative dictionary.  Collect these responses as discrete files into a directory with no other files.  In this example we will build an SDCH dictionary for google search results pages based on a few sample pages (in practice you would want to use many more pages that are a representative sample of pages served by your site).
 
-    % mkdir -p /tmp/sdch-data/train
-    % curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' -H Accept-Encoding:gzip,deflate,sdch 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=san+francisco+giants' > /tmp/sdch-data/train/san-francisco-giants.html
-    % curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' -H Accept-Encoding:gzip,deflate,sdch 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=einstein' > /tmp/sdch-data/train/einstein.html
-    % curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' -H Accept-Encoding:gzip,deflate,sdch 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=entropic+gravity' > /tmp/sdch-data/train/entropic-gravity.html
+    mkdir -p /tmp/sdch-data/train
+    curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=san+francisco+giants' > /tmp/sdch-data/train/san-francisco-giants.html
+    curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=einstein' > /tmp/sdch-data/train/einstein.html
+    curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=entropic+gravity' > /tmp/sdch-data/train/entropic-gravity.html
 
 We'll also want a few sample pages that are not used in training to confirm compression results vs raw gzip:
 
-    % mkdir /tmp/sdch-data/run
-    % curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' -H Accept-Encoding:gzip,deflate,sdch 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=earthquake' > /tmp/sdch-data/test/earthquake.html
-    % curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' -H Accept-Encoding:gzip,deflate,sdch 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=modernist+cuisine' > /tmp/sdch-data/test/modernist-cuisine.html
-    % curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' -H Accept-Encoding:gzip,deflate,sdch 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=roosevelt' > /tmp/sdch-data/test/roosevelt.html
+    mkdir /tmp/sdch-data/run
+    curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=earthquake' > /tmp/sdch-data/test/earthquake.html
+    curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=modernist+cuisine' > /tmp/sdch-data/test/modernist-cuisine.html
+    curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=roosevelt' > /tmp/sdch-data/test/roosevelt.html
 
 ### Build a dictionary
 
 By default, a dictionary is 64k.  To override the size, specify --maxdict parameter to fzip.  In this example we'll build a 128k dictionary:
 
-    % fzip --model /tmp/sdch-data/dict --build --dictonly --maxdict 96000 /tmp/sdch-data/train
+    fzip --model /tmp/sdch-data/dict --build --dictonly --maxdict 96000 /tmp/sdch-data/train
 
 #### Test the dictionary
 
-    % vcdiff encode -dictionary /tmp/sdch-data/dict  < /tmp/sdch-data/test/roosevelt.html | gzip | wc -c
+    vcdiff encode -dictionary /tmp/sdch-data/dict  < /tmp/sdch-data/test/roosevelt.html | gzip | wc -c
 
 Compare to gzip:
 
-    % gzip < /tmp/sdch-data/test/roosevelt.html | wc -c
+    gzip < /tmp/sdch-data/test/roosevelt.html | wc -c
   
