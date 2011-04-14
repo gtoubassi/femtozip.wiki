@@ -1,10 +1,10 @@
 # Building SDCH Dictionaries
 
-A FemtoZip model consists of a dictionary of common substrings, as well as Huffman trees used for symbol encoding.  The dictionary is suitable for use in [[http://en.wikipedia.org/wiki/Shared_Dictionary_Compression_Over_HTTP|SDCH]], and such a dictionary can be computed from sample web pages using the fzip tool and the --dictonly command line option.
+A FemtoZip model consists of a dictionary of common substrings, as well as Huffman trees used for symbol encoding.  The dictionary is suitable for use in [[SDCH|http://en.wikipedia.org/wiki/Shared_Dictionary_Compression_Over_HTTP]].  fzip can be used to compute an SDCH dictionary from sample web pages using the --dictonly command line option.
 
 ### Prerequisites
 
-[[Build and install fzip|How to Build]].  Also [[install vcdiff|http://code.google.com/p/open-vcdiff]].
+Before building an SDCH dictionary, [[build and install fzip|How to Build]].  Also [[install vcdiff|http://code.google.com/p/open-vcdiff]].
 
 ### 1. Get sample data
 
@@ -22,9 +22,9 @@ We'll also want a few sample pages that are not used in training to confirm comp
     curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=modernist+cuisine' > /tmp/sdch-data/test/modernist-cuisine.html
     curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=roosevelt' > /tmp/sdch-data/test/roosevelt.html
 
-### Build a dictionary
+### Build the SDCH dictionary
 
-By default, a dictionary is 64k.  To override the size, specify --maxdict parameter to fzip.  In this example we'll build a 128k dictionary:
+By default, a dictionary is 64k.  To override the size, specify --maxdict parameter to fzip.  In this example we'll build a 128k dictionary.  To create the SDCH dictionary:
 
     fzip --model /tmp/sdch-data/dict --build --dictonly --maxdict 96000 /tmp/sdch-data/train
 
