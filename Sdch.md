@@ -34,7 +34,12 @@ fzip may run for several minutes.
 
     vcdiff encode -dictionary /tmp/sdch-data/dict  < /tmp/sdch-data/test/roosevelt.html | gzip | wc -c
 
-Compare to gzip:
+Confirm the file is decoded properly (if on Linux, use md5sum):
+
+    vcdiff encode -dictionary /tmp/sdch-data/dict  < /tmp/sdch-data/test/roosevelt.html | gzip | gunzip -c | vcdiff decode -dictionary /tmp/sdch-data/dict | md5
+    md5 /tmp/sdch-data/test/roosevelt.html
+
+Compare compression rate to gzip:
 
     gzip < /tmp/sdch-data/test/roosevelt.html | wc -c
   
