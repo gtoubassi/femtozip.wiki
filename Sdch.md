@@ -22,7 +22,7 @@ We'll also want a few sample pages that are not used in training to confirm comp
     curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=modernist+cuisine' > /tmp/sdch-data/test/modernist-cuisine.html
     curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=roosevelt' > /tmp/sdch-data/test/roosevelt.html
 
-### Build the SDCH dictionary
+### 2. Build the SDCH dictionary
 
 By default, a dictionary is 64k.  To override the size, specify --maxdict parameter to fzip.  In this example we'll build a 128k dictionary.  To create the SDCH dictionary:
 
@@ -30,7 +30,7 @@ By default, a dictionary is 64k.  To override the size, specify --maxdict parame
 
 fzip may run for several minutes.
 
-#### Test the dictionary
+### 3. Test the dictionary
 
     vcdiff encode -dictionary /tmp/sdch-data/dict  < /tmp/sdch-data/test/roosevelt.html | gzip | wc -c
 
