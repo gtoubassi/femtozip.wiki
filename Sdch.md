@@ -10,6 +10,9 @@ Before building an SDCH dictionary, [[build and install fzip|How to Build]].  Al
 
 You will need several sample HTTP responses to build a representative dictionary.  Collect these responses as discrete files into a directory with no other files.  In this example we will build an SDCH dictionary for google search results pages based on a few sample pages (in practice you would want to use many more pages that are a representative sample of pages served by your site).
 
+**NOTE:** For a string to be included in the sdch dictionary, it must occur in at least 2 separate http responses.  Strings will be selected for inclusion in the dictionary based partly on how many documents they occur in, so to generate an optimal dictionary you should use sample data that mirrors the actual traffic patterns of your site.  For example if your site has 3 kinds of pages (e.g. "/feed.php" is 50% of page views, "/profile.php" is 30% of page views, and "/photo.php" is 20%), you should include samples in the same proportion (e.g. 5 feed pages, 3 profile pages, 2 photo pages, or multiples thereof).  And again, because strings must occur in at least 2 http responses to be included, make sure to include at least 2 of any kind of page.
+
+
     mkdir -p /tmp/sdch-data/train
     curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=san+francisco+giants' > /tmp/sdch-data/train/san-francisco-giants.html
     curl -s -A 'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_7; en-US) AppleWebKit/534.16 (KHTML, like Gecko) Chrome/10.0.648.204 Safari/534.16' 'http://www.google.com/search?aq=0&sourceid=chrome&ie=UTF-8&q=einstein' > /tmp/sdch-data/train/einstein.html
