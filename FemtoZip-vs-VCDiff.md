@@ -4,7 +4,7 @@ FemtoZip is in many ways spiritually similar to vcdiff (http://code.google.com/p
 
 * vcdiff is designed to work well with very large dictionaries (100's of kb or more) while FemtoZip has a maximum dictionary size of 64k.
 
-* Because it is optimized for large dictionaries, the vcdiff only recognizes large repetitions in the document.  For example by default the vcdiff compressor will discard matches less than 32 bytes (meaning repetitions in the content of less than 32 bytes are not compressed).  FemtoZip compresses matches of 4 bytes or more which is closer to gzip's behavior (which is 3 bytes).
+* Because it is optimized for large dictionaries, the vcdiff compressor only recognizes large repetitions in the document.  For example by default the vcdiff compressor will discard matches less than 32 bytes (meaning repetitions in the content of less than 32 bytes are not compressed).  FemtoZip compresses matches of 4 bytes or more which is closer to gzip's behavior (which is 3 bytes).
 
 * For the above reason vcdiff is intended to be used in conjunction with gzip, not as a replacement.  FemtoZip is intended as a replacement for gzip.
 
