@@ -4,7 +4,7 @@ FemtoZip is a "shared dictionary" compression library optimized for small docume
 
 ### How can I tell if my data will work with femtozip?
 
-1. If gzipping 1000 of your documents concatenated together in a single file achieves much better compression rates then individual documents, then your data is likely tailor made for FemtoZip.
+1. If gzipping 1,000 of your documents concatenated together in a single file achieves much better compression rates then individual documents, then your data is likely tailor made for FemtoZip.
 2. Get your documents onto the file system as discrete files, and run a test using the fzip command line tool as shown in the [[Tutorial]].
 3. If you have a Lucene search index and you want to see how much FemtoZip can compress your stored fields, try the [[IndexAnalyzer]]
 
