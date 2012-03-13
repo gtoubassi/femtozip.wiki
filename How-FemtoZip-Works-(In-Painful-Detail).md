@@ -28,6 +28,7 @@ Internally, the C++ library is presented with these documents via the `DocumentL
 
 The dictionary is built within `CompressionModel::buildDictionaryIfUnspecified` (CompressionModel is the base class of FemtoZipCompressionModel).  It in turn relies on `DictionaryOptimizer`.  DictionaryOptimizer takes all of the sample documents and concatenates them into a single buffer (in this case: "http://espn.comhttp://www.google.comhttp://www.stanford.edu"), and then generates a suffix array and longest common prefix table (lcp).  You can read more about these data structures [here](http://www.cs.dartmouth.edu/~doug/sarray/).  In short, for a string "S" of length N, the suffix array "SA" is an integer array of length N in which each entry SA[i] is interpreted as a substring of S starting at SA[i].  SA is sorted alphabetically.  The lcp is also an integer array of length N such that lcp[i] represents the number of leading characters SA[i] has with SA[i-1].  For our example data, the full suffix array, lcp, and associated string:
 
+        SA   lcp
      0  59   0   
      1  11   0   .comhttp://www.google.comhttp://www.stanford.edu
      2  32  15   .comhttp://www.stanford.edu
