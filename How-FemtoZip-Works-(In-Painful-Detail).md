@@ -8,12 +8,26 @@ In our example we seek to efficiently compress urls.  First we need to build a s
     http://www.google.com
     http://www.stanford.edu
 
-Internally, the C++ library is presented with these documents via the `DocumentList` abstraction. The DocumentList class is a simple container abstraction that represents a collection of byte buffers. There are currently 2 interesting subclasses of DocumentList:  `CStringDocumentList` (an array of null terminated C strings held in memory), and `FileDocumentList` (an array of file paths whose contents are read on demand).
+Internally, the C++ library is presented with these documents via the `DocumentList` abstraction. The DocumentList class is a simple container abstraction that represents a collection of byte buffers. There are currently 2 interesting subclasses of DocumentList:  `CStringDocumentList` (an array of null terminated C strings held in memory), and `FileDocumentList` (an array of file paths whose contents are read on demand).  The following code builds a model for these three sample documents (see exampleCPlusPlus() in fztests.cpp):
 
     CStringDocumentList docs("http://espn.com",
                              "http://www.google.com",
                              "http://www.stanford.edu", NULL);
 
+    CompressionModel *model = new FemtoZipCompressionModel();
+
+    model->build(docs);
+
+`model->build(docs)` does two things:
+
+1. Builds a well chosen dictionary of common substrings seen in the sample documents
+
+2. Builds a Huffman coding (really a set of codings) that are suitable for encoding the documents after they have undergone substring extraction.
+
+### Building the Dictionary of Common Substrings
+
+
+### Building the Huffman coding
 
 
 
