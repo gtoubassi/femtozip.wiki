@@ -8,7 +8,7 @@ In our example we seek to efficiently compress urls.  First we need to build a s
     http://www.google.com
     http://www.stanford.edu
 
-
+Internally, the C++ library is presented with these documents via the ''DocumentList'' abstraction. The DocumentList class is a There are currently 2 interesting subclasses of DocumentList:  CStringDocumentList
 
 
 
