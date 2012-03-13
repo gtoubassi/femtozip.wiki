@@ -1,4 +1,4 @@
-The following uses an example to walk through the entire FemtoZip process (building a model, compressing, and decompressing).  References will be made to the underlying C++ code.  Before reading you should complete the [[Quick Hands on Tutorial|Tutorial]], and read through [[How FemtoZip works]].
+The following uses an example to walk through the entire FemtoZip process (building a model, compressing, and decompressing).  References will be made to the underlying C++ code.  Before reading you should complete the [[Quick Hands on Tutorial|Tutorial]], and read through [[How FemtoZip works]].  The driver code references below can be found in the `exampleCPlusPlus` function with fztests.cpp.
 
 ## Building a Model
 
@@ -8,7 +8,11 @@ In our example we seek to efficiently compress urls.  First we need to build a s
     http://www.google.com
     http://www.stanford.edu
 
-Internally, the C++ library is presented with these documents via the ''DocumentList'' abstraction. The DocumentList class is a There are currently 2 interesting subclasses of DocumentList:  CStringDocumentList
+Internally, the C++ library is presented with these documents via the `DocumentList` abstraction. The DocumentList class is a simple container abstraction that represents a collection of byte buffers. There are currently 2 interesting subclasses of DocumentList:  `CStringDocumentList` (an array of null terminated C strings held in memory), and `FileDocumentList` (an array of file paths whose contents are read on demand).
+
+    CStringDocumentList docs("http://espn.com",
+                             "http://www.google.com",
+                             "http://www.stanford.edu", NULL);
 
 
 
