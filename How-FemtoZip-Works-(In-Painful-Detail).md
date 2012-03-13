@@ -102,9 +102,9 @@ There are a few minor optimizations to this process.
 
 So now we have a large list of substrings and their associated counts.  We need to sort them based on their value to us when included in the dictionary.  The value of a substring in our dictionary is based on how long it is and how often it occurs.  "http://www." occurs twice, but "http://" occurs 3 times.  Also when comparing these two strings we have to account for the fact that when a substring is extracted it doesn't remove it entirely, the substring reference needs to be encoded.  The predicted overhead of encoding a substring reference is 3 bytes.  So "http://" occurs 3 times but will yield only (strlen("http://") - 3) net chars of savings per extraction.  Furthermore longer substrings take up more space in the dictionary and are potentially less desirable then shorter ones.  For example if the string "george washington carver" appeared twice, you might assign it a value of 2*(24-3) = 42.  However if the string "george" on its own occurred 14 times, it would have the same score: 14*(6-3) = 42 but is clearly more desirable because it takes up less space in the dictionary and thus leaves room for other strings.  For that reason the overall score associated with a substring is normalized to represent the predicted _per character_ savings.  Thus the formula:
 
-substring score = number of unique documents the string occurred in * (length of the substring - 3 bytes of overhead) / length of the substring.
+**substring score = number of occurrences * (substring length - 3 bytes of overhead) / substring length**
 
-This intuitively makes sense because if the encoding overhead was zero instead of three the equation would boil down to simply the unber of occurrences.
+This intuitively makes sense because if the encoding overhead was zero instead of three the equation would boil down to simply the number of occurrences.
 
 
 ### Building the Huffman coding
