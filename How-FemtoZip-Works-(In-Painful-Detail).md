@@ -136,26 +136,35 @@ We then line these strings up end to end, attempting to take advantage of serend
 
 During the compression process, the above dictionary is used to extract common substrings from the input data.  For example with the dictionary ".comhttp://www.", if we compress "http://www.shopstyle.com", we will get something like: "{offset:-11,length:11}shopstyle{offset:-35,length:4}".  There is still lots of work to do to translate this stream of string references and character literals into a compressed binary format.  We want to take advantage of symbol frequency to encode the remaining literals, but we still need to capture and efficiently encode the substring references.  This information is encoded in a symbol stream as follows:
 
-1. A literal byte is represented as its raw value of 0-255.
-2. A string reference (length and negative offset) is first encoded as its length + 255 (to avoid ambiguity with a literal byte, followed by the offset (as a positive number).
+1. A literal byte is represented as its raw value of 0-255, and is encoded using a specific Huffman coding.
+2. A string reference which is composed of a:
+    a. length: The length is limited to 8-bits is encoded as the length + 255 (to avoid ambiguity with a literal byte), and this value is encoded with the same Huffman coding used above.
+    b. offset: This is limited to 16 bits and is encoded as 4 nibbles (4 bit words), each nibble uses its own Huffman coding.
 
-For example http://www.shopstyle.com is encoded as:
+That's right.  There are actually 5 separate Huffman codings that are calculated.  One for the literal/length (values from 0-512), and one each for each of the 4 offset nibbles.  Breaking the offset into 4 nibbles allows for a more optimal encoding because the high nibbles are often zero.  Different combinations were tested empirically and this was found to be the best.
 
-    266  length 11 + 255
-    11   offset -11
-    115  's'
-    104  'h'
-    111  'o'
-    112  'p'
-    115  's'
-    116  't'
-    121  'y'
-    108  'l'
-    101  'e'
-    259  length 4 + 255
-    35   offset -35
+Getting back to our concrete example, the string "http://www.shopstyle.com" will be encoded as:
 
-Symbols which represent a literal or length (in the range of 
+    266  length 11 + 255, using the 'literalLength' Huffman coding
+    11   least significant nibble of the offset -11, encoded using the 'offsetNibble0' Huffman coding.
+    0    next least significant nibble of the offset -11, encoded using the 'offsetNibble1' Huffman coding.
+    0    next least significant nibble of the offset -11, encoded using the 'offsetNibble2' Huffman coding.
+    0    most significant nibble of the offset -11, encoded using the 'offsetNibble3' Huffman coding.
+    115  's' using the 'literalLength' Huffman coding
+    104  'h' using the 'literalLength' Huffman coding
+    111  'o' using the 'literalLength' Huffman coding
+    112  'p' using the 'literalLength' Huffman coding
+    115  's' using the 'literalLength' Huffman coding
+    116  't' using the 'literalLength' Huffman coding
+    121  'y' using the 'literalLength' Huffman coding
+    108  'l' using the 'literalLength' Huffman coding
+    101  'e' using the 'literalLength' Huffman coding
+    259  length 4 + 255 using the 'literalLength' Huffman coding
+    3    least significant nibble of the offset -35, encoded using the 'offsetNibble0' Huffman coding.
+    2    next least significant nibble of the offset -35, encoded using the 'offsetNibble1' Huffman coding.
+    0    next least significant nibble of the offset -35, encoded using the 'offsetNibble2' Huffman coding.
+    0    most significant nibble of the offset -35, encoded using the 'offsetNibble3' Huffman coding.
+
 
 
 
