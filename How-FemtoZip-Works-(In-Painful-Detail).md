@@ -106,6 +106,7 @@ So now we have a large list of substrings and their associated counts.  We need 
 
 This intuitively makes sense because if the encoding overhead was zero instead of three the equation would boil down to simply the number of occurrences.  This set of substrings is sorted in descending order by score.  So the highest value strings will appear first.  In our working example, the set of substrings sorted by score is:
 
+     i score string
      0 171   http://
      1 150   ttp://
      2 145   http://www.
@@ -122,8 +123,9 @@ This intuitively makes sense because if the encoding overhead was zero instead o
 
 Now that we have the list of substrings sorted by desirability, we proceed with "packing" them (`DictionaryOptimizer::pack`) into a dictionary.  We first iterate through the list selecting strings, and comparing them against previously selected strings to make sure they aren't already covered (i.e. a substring of a previously selected string), and if not, add them, and remove any previously selected substrings which are themselves substrings of this string.  This is how we end up selecting only "http://www." and not also selecting "http://".  The result of this pruning process for our example is:
 
-     0  50   .com
-     1 145   http://www.
+     i score string
+     0 145   http://www.
+     1  50   .com
 
 We then line these strings up end to end, attempting to take advantage of serendipitous commonality between neighboring strings prefixes/suffixes (e.g. if I lay out "espn.com" next to "computer", 3 bytes will be saved and it will be stored as "espn.computer" instead of "espn.comcomputer".  In our case no such overlap exists, so we end up with a final dictionary of:
 
