@@ -104,9 +104,32 @@ So now we have a large list of substrings and their associated counts.  We need 
 
 **substring score = number of occurrences * (substring length - 3 bytes of overhead) / substring length**
 
-This intuitively makes sense because if the encoding overhead was zero instead of three the equation would boil down to simply the number of occurrences.  This set of substrings is sorted in descending order by score.  So the highest value strings will appear first.
+This intuitively makes sense because if the encoding overhead was zero instead of three the equation would boil down to simply the number of occurrences.  This set of substrings is sorted in descending order by score.  So the highest value strings will appear first.  In our working example, the set of substrings sorted by score is:
 
-Now that we have the list of substrings sorted by desirability, we proceed with "packing" them (`DictionaryOptimizer::pack`) into a dictionary.  We first iterate through the list selecting strings, and comparing them against previously selected strings to make sure they aren't already covered (i.e. a substring of a previously selected string), and if not, add them, and remove any previously selected substrings which are themselves substrings of this string.  This is how we end up selecting only "http://www." and not also selecting "http://".  We then line these strings up end to end, attempting to take advantage of serendipitous commonality between neighboring strings prefixes/suffixes (e.g. if I lay out "espn.com" next to "computer", 3 bytes will be saved and it will be stored as "espn.computer" instead of "espn.comcomputer".
+     0 171   http://
+     1 150   ttp://
+     2 145   http://www.
+     3 140   ttp://www.
+     4 133   tp://www.
+     5 125   p://www.
+     6 120   tp://
+     7 114   ://www.
+     8 100   //www.
+     9  80   /www.
+    10  75   p://
+    11  50   www.
+    12  50   .com
+
+Now that we have the list of substrings sorted by desirability, we proceed with "packing" them (`DictionaryOptimizer::pack`) into a dictionary.  We first iterate through the list selecting strings, and comparing them against previously selected strings to make sure they aren't already covered (i.e. a substring of a previously selected string), and if not, add them, and remove any previously selected substrings which are themselves substrings of this string.  This is how we end up selecting only "http://www." and not also selecting "http://".  The result of this pruning process for our example is:
+
+     0  50   .com
+     1 145   http://www.
+
+We then line these strings up end to end, attempting to take advantage of serendipitous commonality between neighboring strings prefixes/suffixes (e.g. if I lay out "espn.com" next to "computer", 3 bytes will be saved and it will be stored as "espn.computer" instead of "espn.comcomputer".  In our case no such overlap exists, so we end up with a final dictionary of:
+
+    .comhttp://www.
+
+
 
 
 ### Building the Huffman coding
