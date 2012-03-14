@@ -1,4 +1,4 @@
-The following uses an example to walk through the entire FemtoZip process (building a model, compressing, and decompressing), with references to the underlying C++ code.  Before reading you should complete the [[Quick Hands on Tutorial|Tutorial]], and read through [[How FemtoZip works]].  The driver code references below can be found in the `exampleCPlusPlus` function with fztests.cpp.
+The following uses an example to walk through the entire FemtoZip process (building a model, compressing, and decompressing), with references to the underlying C++ code.  Before reading you should complete the [[Quick Hands on Tutorial|Tutorial]], and read through [[How FemtoZip works]].  The example driver code referenced below can be found in the `exampleCPlusPlus` function within fztests.cpp.
 
 ## Building a Model
 
