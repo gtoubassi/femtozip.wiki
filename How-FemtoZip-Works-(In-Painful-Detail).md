@@ -180,5 +180,22 @@ At the time of this writing (3/13/12), the model file is written/read using `Dat
 
 ## Compressing a document
 
+Now that we have a model, we can compress documents.  This process is done via `FemtoZipCompressionModel::compress`, and can be done as follows:
+
+    const char *buf = "http://www.shopstyle.com";
+    ostringstream out;
+    model->compress(buf, strlen(buf), out);
+    string compressed = out.str();
+
+The aforementioned `SubstringPacker` is used to perform string reference extraction.  It is initialized with the model's dictionary, and fed the target string "http://www.shopstyle.com".  It is handed the FemtoZipCompressionModel to serve as the consumer of the encodeLiteral and encodeSubstring events.  The FemtoZipCompressionModel then turns around and encodes those symbols (literals directly, lengths as 255+length, and offsets a nibble at a time) to an instance of `HuffmanEncoder<FemtoZipHuffmanModel>`.  HuffmanEncoder uses the FemtoZipHuffmanModel to map the symbol to an instance of `Codeword`, and the resulting Codeword is asked to write itself to a `BitOutput`.  FemtoZipHuffman model keeps track of the values that pass through it and delegates to the appropriate underlying FrequencyHuffmanModel (of the 5 used).  At the end of the process the EOF symbol is encoded.
+
 
 ## Decompressing a document
+
+Decompressing a document proceeds in reverse, driven from `FemtoZipCompressionModel::decompress` with code like:
+
+    ostringstream out2;
+    model->decompress(compressed.c_str(), compressed.length(), out2);
+    string decompressed = out2.str();
+
+First we need to decode from raw Huffman encoded bits into a symbol stream using `HuffmanDecoder<FemtoZipHuffmanModel>`.  The HuffmanDecoder is wrapped around a raw byte buffer that represents the compressed document.  By repeatedly calling `HuffmanDecoder::decodeSymbol`, the raw symbol stream can be processed.  This symbol stream is then reassembled into literals (symbols < 256) or substring references (a length as indicated by a symbol > 255, followed by 4 symbols which represents the 4 nibbles of the offset).  The literals and string references are fed to a `SubstringUnpacker`, which is initialized with the dictionary, and can turn "{offset:-11,length:11}shopstyle{offset:-35,length:4}" into "http://www.shopstyle.com"
