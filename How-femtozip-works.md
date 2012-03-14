@@ -25,3 +25,7 @@ FemtoZip addresses both shortcomings by doing the following:
 
 4. FemtoZip writes no header bytes or checksums to the stream.
 
+
+###  How FemtoZip Works, In Painful Detail
+
+For a more detailed treatment of how femtozip works, including code references, check out [[How femtozip works (in painful detail)]].
