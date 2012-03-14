@@ -199,4 +199,4 @@ Decompressing a document proceeds in reverse, driven from `FemtoZipCompressionMo
     string decompressed = out2.str();
 
 First we need to decode from raw Huffman encoded bits into a symbol stream using `HuffmanDecoder<FemtoZipHuffmanModel>`.  The HuffmanDecoder is initialized with a raw byte buffer that represents the compressed document.  By repeatedly calling `HuffmanDecoder::decodeSymbol`, the raw symbol stream can be processed.  This symbol stream is then reassembled into literals (symbols < 256) or substring references (a length as indicated by a symbol > 255, followed by 4 symbols which represents the 4 nibbles of the offset).  The literals and string references are fed to a `SubstringUnpacker`, which is initialized with the dictionary, and can turn
- "{offset:-11,length:11}shopstyle{offset:-35,length:4}" into "http://www.shopstyle.com"
+ `{offset:-11,length:11}shopstyle{offset:-35,length:4}` into "http://www.shopstyle.com"
