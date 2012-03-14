@@ -100,7 +100,7 @@ There are a few minor optimizations to this process.
 
 3. We make sure not to add clearly redundant substrings to the array at this stage.  For example if "http://" occurs 3 times, and "http:/" occurs 3 times, we only need to add "http://".  However note that "http://www." gets added separately because it has a different occurrence rate.  The redundancy will be resolved during the "packing" phase below.
 
-So now we have a large list of substrings and their associated counts.  We need to sort them based on their value to us when included in the dictionary.  The value of a substring in our dictionary is based on how long it is and how often it occurs.  "http://www." occurs twice, but "http://" occurs 3 times.  Also when comparing these two strings we have to account for the fact that when a substring is extracted it doesn't remove it entirely, the substring reference needs to be encoded.  The predicted overhead of encoding a substring reference is 3 bytes.  So "http://" occurs 3 times but will yield only (strlen("http://") - 3) net chars of savings per extraction.  Furthermore longer substrings take up more space in the dictionary and are potentially less desirable then shorter ones.  For example if the string "george washington carver" appeared twice, you might assign it a value of 2\*(24-3) = 42.  However if the string "george" on its own occurred 14 times, it would have the same score: 14*(6-3) = 42 but is clearly more desirable because it takes up less space in the dictionary and thus leaves room for other strings.  For that reason the overall score associated with a substring is normalized to represent the predicted _per character_ savings.  Thus the formula:
+So now we have a large list of substrings and their associated counts.  We need to sort them based on their value to us when included in the dictionary.  The value of a substring in our dictionary is based on how long it is and how often it occurs.  "http://www." occurs twice, but "http://" occurs 3 times.  Also when comparing these two strings we have to account for the fact that when a substring is extracted it doesn't remove it entirely, the substring reference needs to be encoded.  The predicted overhead of encoding a substring reference is 3 bytes.  So "http://" occurs 3 times but will yield only (strlen("http://") - 3) net chars of savings per extraction.  Furthermore longer substrings take up more space in the dictionary and are potentially less desirable then shorter ones.  For example if the string "george washington carver" appeared twice, you might assign it a value of 2\*(24-3) = 42.  However if the string "george" on its own occurred 14 times, it would have the same score: 14\*(6-3) = 42 but is clearly more desirable because it takes up less space in the dictionary and thus leaves room for other strings.  For that reason the overall score associated with a substring is normalized to represent the predicted _per character_ savings.  Thus the formula:
 
 **substring score = number of occurrences * (substring length - 3 bytes of overhead) / substring length**
 
@@ -127,17 +127,17 @@ Now that we have the list of substrings sorted by desirability, we proceed with 
      0 145   http://www.
      1  50   .com
 
-We then line these strings up end to end, attempting to take advantage of serendipitous commonality between neighboring strings prefixes/suffixes (e.g. if I lay out "espn.com" next to "computer", 3 bytes will be saved and it will be stored as "espn.computer" instead of "espn.comcomputer".  In our case no such overlap exists, so we end up with a final dictionary of:
+We then line these strings up end to end, attempting to take advantage of serendipitous commonality between neighboring strings prefixes/suffixes (e.g. if we lay out "espn.com" next to "computer", 3 bytes will be saved and it will be stored as "espn.computer" instead of "espn.comcomputer").  In our case no such overlap exists, so we end up with a final dictionary of:
 
     .comhttp://www.
 
 
 ### Building the Huffman coding
 
-During the compression process, the above dictionary is used to extract common substrings from the input data.  For example with the dictionary ".comhttp://www.", if we compress "http://www.shopstyle.com", we will get something like: "{offset:-11,length:11}shopstyle{offset:-35,length:4}".  There is still lots of work to do to translate this stream of string references and character literals into a compressed binary format.  We want to take advantage of symbol frequency to encode the remaining literals, but we still need to capture and efficiently encode the substring references.  This information is encoded in a symbol stream as follows:
+During the compression process, the above dictionary will be used to extract common substrings from the input data.  For example with the dictionary ".comhttp://www.", if we compress "http://www.shopstyle.com", we will get something like: "{offset:-11,length:11}shopstyle{offset:-35,length:4}".  There is still lots of work to do to translate this stream of string references and character literals into a compressed binary format.  We want to take advantage of symbol frequency to encode the remaining literals, but we still need to capture and efficiently encode the substring references.  This information is encoded in a symbol stream as follows:
 
-1. A literal byte is represented as its raw value of 0-255, and is encoded using a specific Huffman coding.
-2. A string reference which is composed of two parts.  A length, limited to 8-bits is encoded as the length + 255 (to avoid ambiguity with a literal byte), and this value is encoded with the same Huffman coding used above.  An offset, limited to 16 bits and is encoded as 4 nibbles (4 bit words), each nibble uses its own Huffman coding.
+1. Literal bytes which are represented as raw values of 0-255, and are encoded using a specific Huffman coding.
+2. String references which are composed of two parts.  A length, limited to 8-bits is encoded as the length + 255 (to avoid ambiguity with a literal byte), and this value is encoded with the same Huffman coding used above.  An offset, limited to 16 bits and is encoded as 4 nibbles (4 bit words), each nibble uses its own Huffman coding.
 
 That's right.  There are actually 5 separate Huffman codings that are calculated.  One for the literal/length (values from 0-512), and one each for each of the 4 offset nibbles.  Breaking the offset into 4 nibbles allows for a more optimal encoding because the high nibbles are often zero.  Different combinations were tested empirically and this was found to be the best.
 
@@ -163,24 +163,24 @@ Getting back to our concrete example, the string "http://www.shopstyle.com" will
     0    next least significant nibble of the offset -35, encoded using the 'offsetNibble2' Huffman coding.
     0    most significant nibble of the offset -35, encoded using the 'offsetNibble3' Huffman coding.
 
-Given the above goals, we need to compute these 5 Huffman code tables.  This process is driven largely by `CompressionModel::buildEncodingModel`.  This method makes use of a `SubstringPacker`, which, given a dictionary and one or more strings, performs substring extraction (replacing repeated substrings with offset/lengths), and outputs a set of events (literal or string reference) to a `SubstringPacker::Consumer`.  We then connect a special implementation of SubstringPacker::Consumer (`FemtoZipHuffmanModelBuilder`) which simply builds histograms for each symbol passed to it.  All it does is implement appropriate histograms when it receives literals or references (literals and lengths increment the literalLength histogram, and offsets increment each of the 4 offsetNibble histograms).  All training docs are fed through the SubstringPacker, so a suitable sampling of literals, lengths, and offsets are sampled.  After that the histograms are passed to an instance of `FrequencyHuffmanModel`, which computes the Huffman coding (mapping of input symbols to output bits).
+Given the above goals, we need to compute these 5 Huffman code tables.  This process is driven largely by `CompressionModel::buildEncodingModel`.  This method makes use of a `SubstringPacker`, which, given a dictionary and one or more strings, performs substring extraction (replacing repeated substrings with offset/lengths), and outputs a set of events (literal or string reference) to a `SubstringPacker::Consumer`.  We then connect a special implementation of SubstringPacker::Consumer (`FemtoZipHuffmanModelBuilder`) which simply builds histograms for each symbol passed to it.  All it does is increment appropriate histograms when it receives literals or references (literals and lengths increment the literalLength histogram, and offsets increment each of the 4 offsetNibble histograms).  All training docs are fed through the SubstringPacker, so a suitable sampling of literals, lengths, and offsets are sampled.  After that the histograms are passed to an instance of `FrequencyHuffmanModel`, which computes the Huffman coding (mapping of input symbols to output bits).
 
 At this point the model is built and can be saved.
 
 ### Model File Format
 
-At the time of this writing (3/13/12), the model file is written/read using `DataOutput/DataInput`.  The file contents are as follows:
+The model file is written/read using `DataOutput/DataInput`.  At the time of this writing (3/13/12), the file contents are as follows:
 
 1. A string representing the model type, preceded by a 4 byte, little-endian ordered length.  In most cases it will be `\x08\x00\x00\x00FemtoZip`.
 2. A 4 byte file format version, currently zero (`\x00\x00\x00\x00`).
-3. The dictionary data, preeeded by a 4 byte little-endian ordered length.  In our example above its '\x0f\x00\x00\x00.comhttp://www.'.
+3. The dictionary data, preceded by a 4 byte little-endian ordered length.  In our example above its '\x0f\x00\x00\x00.comhttp://www.'.
 4. A single byte (1 or 0) indicating whether the Huffman code tables follow.  I can't remember why this would ever be zero, but I clearly went out of my way to support this.
 5. 5 FrequencyHuffmanModels are written out via `FrequencyHuffmanModel::save` (literalLengthModel, offsetNibble0Model, offsetNibble1Model, offsetNibble2Model, offsetNibble3Model).  See the code for more details.
 
 
 ## Compressing a document
 
-Now that we have a model, we can compress documents.  This process is done via `FemtoZipCompressionModel::compress`, and can be done as follows:
+Now that we have a model, we can compress documents.  This process is done via `FemtoZipCompressionModel::compress`, for example:
 
     const char *buf = "http://www.shopstyle.com";
     ostringstream out;
@@ -192,10 +192,11 @@ The aforementioned `SubstringPacker` is used to perform string reference extract
 
 ## Decompressing a document
 
-Decompressing a document proceeds in reverse, driven from `FemtoZipCompressionModel::decompress` with code like:
+Decompressing a document proceeds in reverse, driven from `FemtoZipCompressionModel::decompress`, for example:
 
     ostringstream out2;
     model->decompress(compressed.c_str(), compressed.length(), out2);
     string decompressed = out2.str();
 
-First we need to decode from raw Huffman encoded bits into a symbol stream using `HuffmanDecoder<FemtoZipHuffmanModel>`.  The HuffmanDecoder is initialized with a raw byte buffer that represents the compressed document.  By repeatedly calling `HuffmanDecoder::decodeSymbol`, the raw symbol stream can be processed.  This symbol stream is then reassembled into literals (symbols < 256) or substring references (a length as indicated by a symbol > 255, followed by 4 symbols which represents the 4 nibbles of the offset).  The literals and string references are fed to a `SubstringUnpacker`, which is initialized with the dictionary, and can turn "{offset:-11,length:11}shopstyle{offset:-35,length:4}" into "http://www.shopstyle.com"
+First we need to decode from raw Huffman encoded bits into a symbol stream using `HuffmanDecoder<FemtoZipHuffmanModel>`.  The HuffmanDecoder is initialized with a raw byte buffer that represents the compressed document.  By repeatedly calling `HuffmanDecoder::decodeSymbol`, the raw symbol stream can be processed.  This symbol stream is then reassembled into literals (symbols < 256) or substring references (a length as indicated by a symbol > 255, followed by 4 symbols which represents the 4 nibbles of the offset).  The literals and string references are fed to a `SubstringUnpacker`, which is initialized with the dictionary, and can turn
+ "{offset:-11,length:11}shopstyle{offset:-35,length:4}" into "http://www.shopstyle.com"
