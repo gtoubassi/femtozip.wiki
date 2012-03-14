@@ -132,9 +132,31 @@ We then line these strings up end to end, attempting to take advantage of serend
     .comhttp://www.
 
 
-
-
 ### Building the Huffman coding
+
+During the compression process, the above dictionary is used to extract common substrings from the input data.  For example with the dictionary ".comhttp://www.", if we compress "http://www.shopstyle.com", we will get something like: "{offset:-11,length:11}shopstyle{offset:-35,length:4}".  There is still lots of work to do to translate this stream of string references and character literals into a compressed binary format.  We want to take advantage of symbol frequency to encode the remaining literals, but we still need to capture and efficiently encode the substring references.  This information is encoded in a symbol stream as follows:
+
+1. A literal byte is represented as its raw value of 0-255.
+2. A string reference (length and negative offset) is first encoded as its length + 255 (to avoid ambiguity with a literal byte, followed by the offset (as a positive number).
+
+For example http://www.shopstyle.com is encoded as:
+
+    266  length 11 + 255
+    11   offset -11
+    115  's'
+    104  'h'
+    111  'o'
+    112  'p'
+    115  's'
+    116  't'
+    121  'y'
+    108  'l'
+    101  'e'
+    259  length 4 + 255
+    35   offset -35
+
+Symbols which represent a literal or length (in the range of 
+
 
 
 
