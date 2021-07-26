@@ -17,8 +17,9 @@ You can see the form of the data.  Each document is very similar to each other, 
 
     % mkdir -p /tmp/data/train
     % mkdir -p /tmp/data/benchmark
-    % ~/femtozip/cpp/fzdatagen/src/fzdatagen --num 25000 /tmp/data/train
-    % ~/femtozip/cpp/fzdatagen/src/fzdatagen --num 25000 /tmp/data/benchmark
+    % cd ~/femtozip/cpp
+    % fzdatagen/src/fzdatagen --num 25000 /tmp/data/train
+    % fzdatagen/src/fzdatagen --num 25000 /tmp/data/benchmark
 
 The last argument causes fzdatagen to output each record in its own file within the specified directory.  Check out the data:
 
@@ -50,13 +51,13 @@ Note your values will, of course, vary.
 Now build a model of the data which FemtoZip can use for compression/decompression later on.
 
     % cd ~/femtozip/cpp/fzip/src
-    % ./fzip --model /tmp/data/model.fzm --build /tmp/data/train
+    % fzip/src/fzip --model /tmp/data/model.fzm --build /tmp/data/train
 
 ### 3. Compress the data
 
 Now compress the benchmark data set using our model, and see how big the resulting data is.
 
-    % ./fzip --model /tmp/data/model.fzm --compress /tmp/data/benchmark
+    % fzip/src/fzip --model /tmp/data/model.fzm --compress /tmp/data/benchmark
     % cat /tmp/data/benchmark/* | wc -c
        821805
 
@@ -66,7 +67,7 @@ Dividing by the original total size computed above we get a compression rate of 
 
 Decompress the data, and make sure the total size and md5 are the same as those computed earlier.
 
-    % ./fzip --model /tmp/data/model.fzm --decompress /tmp/data/benchmark
+    % fzip/src/fzip --model /tmp/data/model.fzm --decompress /tmp/data/benchmark
     % cat /tmp/data/benchmark/* | wc -c
       2726923
     % cat /tmp/data/benchmark/* | md5 
