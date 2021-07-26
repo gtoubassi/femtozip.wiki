@@ -2,7 +2,7 @@
 
 FemtoZip represents two natural extensions of gzip and gzip like compression schemes.  In order to understand it, it is easiest to first understand how gzip/DEFLATE algorithms work
 
-### How GZip Works
+## How GZip Works
 
 A great overview is provided here: http://www.gzip.org/deflate.html.  But the short story is gzip does two things:
 
@@ -13,7 +13,7 @@ A great overview is provided here: http://www.gzip.org/deflate.html.  But the sh
 With the above background on gzip you can see why it doesn't work on small documents.  First off, a repeated substring has to be seen at least twice to get any compression.  For documents that are similar to each other, but don't have any internal similarity, step 1 does nothing.  Step 2 is a problem because a Huffman tree that is derived from the actual data will compress the data well, but whose definition has to be written into the stream so the receiver knows how to decode.  For small documents gzip will either just stick with a built in Huffman tree (which is unlikely to be optimal for the data), or take a significant cost in storing that tree in the stream.
 
 
-### How FemtoZip Improves on GZip
+## How FemtoZip Improves on GZip
 
 FemtoZip addresses both shortcomings by doing the following:
 
@@ -26,7 +26,7 @@ FemtoZip addresses both shortcomings by doing the following:
 4. FemtoZip writes no header bytes or checksums to the stream.
 
 
-###  How FemtoZip Works, In Painful Detail
+#  How FemtoZip Works, In Painful Detail
 
 The following uses an example to walk through the entire FemtoZip process (building a model, compressing, and decompressing), with references to the underlying C++ code.  Before reading you should complete the [[Quick Hands on Tutorial|Tutorial]], and read through [[How FemtoZip works]].  The example driver code referenced below can be found in the `exampleCPlusPlus` function within fztests.cpp.
 
