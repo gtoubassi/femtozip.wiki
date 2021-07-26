@@ -12,7 +12,7 @@ FemtoZip is in many ways spiritually similar to vcdiff (http://code.google.com/p
 
 * The vcdiff dictionary is just a dictionary of substrings while the FemtoZip dictionary is both substrings and a Huffman coding tree, which means with FemtoZip you get an optimally computed Huffman coding tree but it is stored in the dictionary out of band vs adding to the file size of the compressed document (as is the case in gzip).  With vcdiff+gzip you will either use no Huffman coding, default (and almost certainly suboptimal) Huffman coding tree, or a tailored Huffman tree which has to be stored in the compressed document.  You also pay the cpu cost for gzip to attempt to encode using a custom computed Huffman tree vs the default Huffman tree to decide which is better.
 
-* vcdiff does not include a way to compute a dictionary based on sample data, while FemtoZip does.  In fact FemtoZip can be used to compute vcdiff dictionaries of any size (even above the 64k limit of the FemtoZip compressor) for use in other applications (e.g. the now deprecated [SDCH compression](https://en.wikipedia.org/wiki/SDCH) scheme.
+* vcdiff does not include a way to compute a dictionary based on sample data, while FemtoZip does.  In fact FemtoZip can be used to compute vcdiff dictionaries of any size (even above the 64k limit of the FemtoZip compressor) for use in other applications (e.g. the now deprecated [SDCH compression](https://en.wikipedia.org/wiki/SDCH) scheme+.
 
 # FemtoZip vs Zstd
 
