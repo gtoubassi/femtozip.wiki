@@ -1,5 +1,7 @@
 # IndexAnalyzer
 
+NOTE: The Java implementation of FemtoZip has fallen slightly behind the C version.  If you are using the Java version and find with ad hoc tests that the C version is performing better, please file an [Issue](https://github.com/gtoubassi/femtozip/issues) and the author will be enthusiastic about helping remedy.
+
 As part of the pure java implementation of FemtoZip, IndexAnalyzer is a tool that is used to benchmark FemtoZip's effectiveness compressing a specific Lucene Search Index.  The following assumes you have already [[build FemtoZip|How to Build]], and that you have an index located at ~/myindex.
 
 ### Prerequisites
