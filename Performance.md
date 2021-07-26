@@ -1,5 +1,7 @@
 # Performance
 
+Note as of 7/2021, if you are optimizing for performance you may consider [Zstd](https://github.com/facebook/) as it is optimized for speed, and supports [dictionary compression](https://github.com/facebook/zstd#dictionary-compression-how-to).  It does not appear to be as effective at dictionary compression of small payloads as FemtoZip (see [Tutorial](https://github.com/gtoubassi/femtozip/wiki/Tutorial#5-compare-to-zstds-dictionary-based-compression)).
+
 As of 4/5/2011, performance of femtozip vs gzip/deflate and gzip/deflate+dictionary:
 
 <table>
