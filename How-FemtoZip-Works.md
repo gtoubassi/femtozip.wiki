@@ -1,3 +1,5 @@
+#  How FemtoZip Works
+
 FemtoZip represents two natural extensions of gzip and gzip like compression schemes.  In order to understand it, it is easiest to first understand how gzip/DEFLATE algorithms work
 
 ## How GZip Works
