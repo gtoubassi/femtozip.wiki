@@ -15,9 +15,9 @@ First we use fzdatagen to generate sample data.  fzdatagen generates example jso
 
 You can see the form of the data.  Each document is very similar to each other, with very little internal repetition/similarity.  This is ideal data for FemtoZip.  Imagine our luck!  Lets generate 1000 documents to sample for purposes of building a model, and then another 1000 that we will use for benchmarking vs gzip.  Note we don't want to generate a model using the same documents that we benchmark as that make result in unrealistic compression rates vs the common case.
 
+    % cd ~/femtozip/cpp
     % mkdir -p /tmp/data/train
     % mkdir -p /tmp/data/benchmark
-    % cd ~/femtozip/cpp
     % fzdatagen/src/fzdatagen --num 25000 /tmp/data/train
     % fzdatagen/src/fzdatagen --num 25000 /tmp/data/benchmark
 
@@ -50,7 +50,6 @@ Note your values will, of course, vary.
 
 Now build a model of the data which FemtoZip can use for compression/decompression later on.
 
-    % cd ~/femtozip/cpp/fzip/src
     % fzip/src/fzip --model /tmp/data/model.fzm --build /tmp/data/train
 
 ### 3. Compress the data
