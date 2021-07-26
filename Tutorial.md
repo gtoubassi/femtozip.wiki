@@ -17,8 +17,8 @@ You can see the form of the data.  Each document is very similar to each other, 
 
     % mkdir -p /tmp/data/train
     % mkdir -p /tmp/data/benchmark
-    % ~/femtozip/cpp/fzdatagen/src/fzdatagen --num 1000 /tmp/data/train
-    % ~/femtozip/cpp/fzdatagen/src/fzdatagen --num 1000 /tmp/data/benchmark
+    % ~/femtozip/cpp/fzdatagen/src/fzdatagen --num 25000 /tmp/data/train
+    % ~/femtozip/cpp/fzdatagen/src/fzdatagen --num 25000 /tmp/data/benchmark
 
 The last argument causes fzdatagen to output each record in its own file within the specified directory.  Check out the data:
 
@@ -38,9 +38,9 @@ The last argument causes fzdatagen to output each record in its own file within 
 Also lets see exactly how much data is in the benchmark data set, as well as its md5, which we will use later for verifying compression/decompression round trip, as well as comparing compression rates to gzip. **NOTE: On Linux, use md5sum rather than md5**
 
     % cat /tmp/data/benchmark/* | wc -c
-      108937
+      2726923
     % cat /tmp/data/benchmark/* | md5 
-    fa98529771f188a7c893391b67d729b0
+    a3755df1fb4d94962071984eaa68aa8d
 
 Note your values will, of course, vary.
 
@@ -58,9 +58,9 @@ Now compress the benchmark data set using our model, and see how big the resulti
 
     % ./fzip --model /tmp/data/model.fzm --compress /tmp/data/benchmark
     % cat /tmp/data/benchmark/* | wc -c
-       33510
+       821805
 
-Dividing by the original total size computed above we get a compression rate of 33510/108937 ~= 31%!
+Dividing by the original total size computed above we get a compression rate of 821805/2726923 = 30%!
 
 ### 3. Decompress the data
 
@@ -68,9 +68,9 @@ Decompress the data, and make sure the total size and md5 are the same as those 
 
     % ./fzip --model /tmp/data/model.fzm --decompress /tmp/data/benchmark
     % cat /tmp/data/benchmark/* | wc -c
-      108937
+      2726923
     % cat /tmp/data/benchmark/* | md5 
-    fa98529771f188a7c893391b67d729b0
+    a3755df1fb4d94962071984eaa68aa8d
 
 The MD5's match, so the data was restored.
 
@@ -78,7 +78,20 @@ The MD5's match, so the data was restored.
 
     % gzip /tmp/data/benchmark/*
     % cat /tmp/data/benchmark/* | wc -c
-      117180
+      2972728
     % gunzip /tmp/data/benchmark/*
 
-Gzip achieves a compression ration of 117180/108937 = 108%.  **FemtoZip shrunk the data to 1/3rd its original size, while gzip made it 8% bigger**.
+Gzip achieves a compression ratio of 2972728/2726923 = 109%.  **FemtoZip shrunk the data to 30% its original size, while gzip made it 9% bigger**.
+
+### 5. Compare to [zstd's dictionary based compression](https://github.com/facebook/zstd#dictionary-compression-how-to)
+
+    % zstd --train /tmp/data/train/* -o /tmp/data/model.zstd
+    % ls -l /tmp/data/model.*
+      -rw-r--r--      1 nnnnnnnnn  nnnn   71331 Jul 26 10:41 model.fzm
+      -rw-r--r--      1 nnnnnnnnn  nnnn  112640 Jul 26 10:43 model.zstd
+    % zstd -D /tmp/data/model.zstd --rm /tmp/data/benchmark/*
+    % cat /tmp/data/benchmark/* | wc -c
+      1506618
+    % zstd -D /tmp/data/model.zstd --decompress --rm /tmp/data/benchmark/*
+
+**Zstd used a 60% larger dictionary and compressed to 1506618/2726923 = 55% of the original size, vs 30% for FemtoZip.**
