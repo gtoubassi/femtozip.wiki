@@ -1,0 +1,1 @@
+Wait, github lets me create a page in another repo thats linked from a zstandard issue?
